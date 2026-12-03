@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Customers API
+  version: 2.1.0
+  description: Customer records. Same server and auth as the Orders API.
+servers:
+  - url: https://api.example.com/v1/
+components:
+  securitySchemes:
+    tokenAuth:
+      type: http
+      scheme: bearer
+security:
+  - tokenAuth: []
+paths:
+  /customers:
+    get:
+      summary: List customers
+      responses:
+        "200": { description: OK }
+  /customers/{customer_id}:
+    get:
+      summary: Get one customer
+      parameters:
+        - { name: customer_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+    patch:
+      summary: Update a customer
+      parameters:
+        - { name: customer_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }

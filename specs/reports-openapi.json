@@ -1,0 +1,6 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Reports API (broken)", "version": "0.0.1", "description": "Declares no operations: IonMind must report it in failed_specs." },
+  "servers": [ { "url": "https://reports.example.com" } ],
+  "paths": {}
+}

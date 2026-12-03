@@ -1,0 +1,15 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Billing API", "version": "0.9.2", "description": "Invoices. The server URL is relative to this document." },
+  "servers": [ { "url": "/billing/v2" } ],
+  "components": { "securitySchemes": { "apiKey": { "type": "apiKey", "in": "header", "name": "X-Api-Key" } } },
+  "security": [ { "apiKey": [] } ],
+  "paths": {
+    "/invoices": {
+      "get": { "summary": "List invoices", "responses": { "200": { "description": "OK" } } }
+    },
+    "/invoices/{invoice_id}/pay": {
+      "post": { "summary": "Pay an invoice", "parameters": [ { "name": "invoice_id", "in": "path", "required": true, "schema": { "type": "string" } } ], "responses": { "200": { "description": "Paid" } } }
+    }
+  }
+}

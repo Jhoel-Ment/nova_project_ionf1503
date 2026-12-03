@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Commerce — API Developer Docs</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e3e2dd;
+          --ok:#1f7a4d; --okbg:#e6f4ec; --warn:#8a5a00; --warnbg:#fdf1dc; --bad:#a3262b; --badbg:#fbe7e8; --acc:#2f5bd3; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink) }
+  header { padding:32px 24px 20px; max-width:1100px; margin:auto }
+  h1 { margin:0 0 6px; font-size:26px }
+  header p { margin:0; color:var(--muted) }
+  main { max-width:1100px; margin:auto; padding:0 24px 48px }
+  h2 { font-size:18px; margin:32px 0 12px }
+  .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px }
+  .tile b { display:block; font-size:26px }
+  .tile span { color:var(--muted); font-size:13px }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { background:#efeee9; font-weight:600 }
+  tr:last-child td { border-bottom:0 }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:14px }
+  .spec { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px }
+  .spec h3 { margin:0 0 2px; font-size:16px }
+  .spec .file a { color:var(--acc); font-family:ui-monospace,monospace; font-size:13px }
+  .spec dl { display:grid; grid-template-columns:120px 1fr; gap:4px 10px; margin:12px 0; font-size:13.5px }
+  .spec dt { color:var(--muted) }
+  .spec dd { margin:0; font-family:ui-monospace,monospace; font-size:12.5px; word-break:break-all }
+  .spec ul { margin:6px 0 0; padding-left:18px; font-family:ui-monospace,monospace; font-size:12.5px }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:99px; margin:6px 6px 0 0 }
+  .ok { background:var(--okbg); color:var(--ok) } .warn { background:var(--warnbg); color:var(--warn) } .bad { background:var(--badbg); color:var(--bad) }
+  .tests { margin:10px 0 0; font-size:13.5px }
+  code { font-family:ui-monospace,monospace; font-size:12.5px; background:#efeee9; padding:1px 5px; border-radius:4px }
+  .note { color:var(--muted); font-size:13.5px }
+</style>
+</head>
+<body>
+<header>
+  <h1>Example Commerce — API Developer Docs</h1>
+  <p>Página de prueba para IonMind (IONF-1503). Publica 9 specs OpenAPI/Swagger con casos controlados y muestra, para cada uno, lo que IonMind y Gateway deben producir.</p>
+</header>
+<main>
+
+<h2>Resultado esperado del análisis completo</h2>
+<div class="summary">
+  <div class="tile"><b>9</b><span>specs publicados</span></div>
+  <div class="tile"><b>8</b><span>grupos en <code>list</code> (incluye 1 duplicado)</span></div>
+  <div class="tile"><b>1</b><span>en <code>failed_specs</code></span></div>
+  <div class="tile"><b>19</b><span>endpoints en total</span></div>
+  <div class="tile"><b>6</b><span>candidatos de importación en Gateway</span></div>
+</div>
+
+<h2>Candidatos que debe mostrar Gateway / app connectors</h2>
+<table>
+  <tr><th>Candidato</th><th>Specs que agrupa</th><th>Base URL</th><th>Auth</th><th>Endpoints</th></tr>
+  <tr><td>1</td><td>Orders API + Customers API</td><td><code>https://api.example.com/v1</code></td><td>bearer</td><td>7</td></tr>
+  <tr><td>2</td><td>Billing API</td><td><code class="origin-billing"></code></td><td>apiKey en header <code>X-Api-Key</code></td><td>2</td></tr>
+  <tr><td>3</td><td>Inventory API</td><td><code>https://us.inventory.example.net/v3</code></td><td>oauth2</td><td>2</td></tr>
+  <tr><td>4</td><td>Shipping API (legacy)</td><td><code>https://shipping.example.org/api</code></td><td>basic</td><td>3</td></tr>
+  <tr><td>5</td><td>Payments API</td><td><code>https://payments.example.com/v1</code></td><td>bearer</td><td>3</td></tr>
+  <tr><td>6</td><td>Catalog API</td><td><code>https://api.example.com/v1</code></td><td>apiKey en query <code>api_key</code></td><td>2</td></tr>
+  <tr><td>—</td><td>Orders API mirror</td><td colspan="3">No aparece: es un duplicado (<code>duplicate_of</code> = índice del Orders API)</td></tr>
+  <tr><td>—</td><td>Reports API (broken)</td><td colspan="3">No aparece: se reporta en <code>failed_specs</code> con el motivo <code>Spec has no 'paths' object</code></td></tr>
+</table>
+<p class="note"><b>Regla de agrupación:</b> dos specs se fusionan solo si coinciden <i>a la vez</i> la base URL normalizada y la firma de autenticación. Orders + Customers coinciden en ambas → 1 candidato. Payments comparte auth con Orders pero no la base URL → candidato aparte. Catalog comparte base URL con Orders pero no la auth → candidato aparte.</p>
+<p class="note">El <code>spec_index</code> lo asigna IonMind según el orden en que descubre los specs, así que puede no coincidir con el orden de esta página: compara por título. El <code>candidateId</code> de cada candidato es <code>{jobId}:{spec_index más bajo del grupo}</code>.</p>
+
+<h2>Specs publicados</h2>
+<div class="grid">
+
+  <section class="spec">
+    <h3>Orders API</h3>
+    <div class="file"><a href="specs/orders-openapi.json">specs/orders-openapi.json</a></div>
+    <span class="tag ok">Candidato 1</span>
+    <dl>
+      <dt>version</dt><dd>v1.4.0</dd>
+      <dt>base_url</dt><dd>https://api.example.com/v1</dd>
+      <dt>auth</dt><dd>bearer (bearerAuth)</dd>
+      <dt>source_url</dt><dd class="src">specs/orders-openapi.json</dd>
+    </dl>
+    <ul>
+      <li>GET /orders → orders_get</li>
+      <li>POST /orders → orders_post</li>
+      <li>GET /orders/{order_id} → <b>orders_by_order_id_get</b></li>
+      <li>DELETE /orders/{order_id} → orders_delete</li>
+    </ul>
+    <p class="tests"><b>Prueba:</b> nombres únicos (I-2). <code>GET /orders</code> y <code>GET /orders/{order_id}</code> derivan el mismo nombre; el segundo recibe el sufijo del parámetro.</p>
+  </section>
+
+  <section class="spec">
+    <h3>Customers API</h3>
+    <div class="file"><a href="specs/customers-openapi.yaml">specs/customers-openapi.yaml</a></div>
+    <span class="tag ok">Candidato 1 (junto a Orders)</span>
+    <dl>
+      <dt>version</dt><dd>v2.1.0</dd>
+      <dt>base_url</dt><dd>https://api.example.com/v1</dd>
+      <dt>auth</dt><dd>bearer (tokenAuth)</dd>
+      <dt>source_url</dt><dd class="src">specs/customers-openapi.yaml</dd>
+    </dl>
+    <ul>
+      <li>GET /customers → customers_get</li>
+      <li>GET /customers/{customer_id} → customers_by_customer_id_get</li>
+      <li>PATCH /customers/{customer_id} → customers_patch</li>
+    </ul>
+    <p class="tests"><b>Prueba:</b> agrupación de specs compatibles. El servidor se declara con barra final (<code>/v1/</code>) y el esquema tiene otro nombre, pero la base URL normalizada y la firma de auth coinciden con Orders: deben fusionarse en un candidato, y cada endpoint conserva su propio <code>spec_index</code> y su versión (I-1).</p>
+  </section>
+
+  <section class="spec">
+    <h3>Billing API</h3>
+    <div class="file"><a href="specs/billing-openapi.json">specs/billing-openapi.json</a></div>
+    <span class="tag ok">Candidato 2</span>
+    <dl>
+      <dt>version</dt><dd>v0.9.2</dd>
+      <dt>servers</dt><dd>/billing/v2 (relativo)</dd>
+      <dt>base_url</dt><dd class="origin-billing"></dd>
+      <dt>auth</dt><dd>apiKey · header · X-Api-Key</dd>
+      <dt>source_url</dt><dd class="src">specs/billing-openapi.json</dd>
+    </dl>
+    <ul>
+      <li>GET /invoices → invoices_get</li>
+      <li>POST /invoices/{invoice_id}/pay → invoices_pay_post</li>
+    </ul>
+    <p class="tests"><b>Prueba:</b> resolución de base URL relativa contra la URL del documento (I-3) y auth por API key en header (I-4).</p>
+  </section>
+
+  <section class="spec">
+    <h3>Inventory API</h3>
+    <div class="file"><a href="specs/inventory-openapi.yaml">specs/inventory-openapi.yaml</a></div>
+    <span class="tag ok">Candidato 3</span>
+    <dl>
+      <dt>version</dt><dd>v3.0.0</dd>
+      <dt>servers</dt><dd>https://{region}.inventory.example.net/v3</dd>
+      <dt>base_url</dt><dd>https://us.inventory.example.net/v3</dd>
+      <dt>auth</dt><dd>oauth2 (clientCredentials)</dd>
+      <dt>source_url</dt><dd class="src">specs/inventory-openapi.yaml</dd>
+    </dl>
+    <ul>
+      <li>GET /stock → stock_get</li>
+      <li>GET /stock/{sku} → stock_by_sku_get</li>
+    </ul>
+    <p class="tests"><b>Prueba:</b> sustitución de variables del servidor por su <code>default</code> (I-3).</p>
+  </section>
+
+  <section class="spec">
+    <h3>Orders API (mirror)</h3>
+    <div class="file"><a href="specs/orders-mirror-openapi.json">specs/orders-mirror-openapi.json</a></div>
+    <span class="tag warn">Duplicado: excluido</span>
+    <dl>
+      <dt>contenido</dt><dd>idéntico a orders-openapi.json</dd>
+      <dt>duplicate_of</dt><dd>spec_index del Orders API</dd>
+      <dt>endpoints</dt><dd>[] (grupo marcador)</dd>
+      <dt>source_url</dt><dd class="src">specs/orders-mirror-openapi.json</dd>
+    </dl>
+    <p class="tests"><b>Prueba:</b> detección de duplicados por hash de contenido. IonMind emite el grupo con <code>duplicate_of</code>; Gateway no lo ofrece como candidato.</p>
+  </section>
+
+  <section class="spec">
+    <h3>Shipping API (legacy)</h3>
+    <div class="file"><a href="specs/legacy-swagger.json">specs/legacy-swagger.json</a></div>
+    <span class="tag ok">Candidato 4</span>
+    <dl>
+      <dt>formato</dt><dd>Swagger 2.0</dd>
+      <dt>version</dt><dd>v1.0.0</dd>
+      <dt>base_url</dt><dd>https://shipping.example.org/api</dd>
+      <dt>auth</dt><dd>basic</dd>
+      <dt>source_url</dt><dd class="src">specs/legacy-swagger.json</dd>
+    </dl>
+    <ul>
+      <li>GET /shipments → shipments_get</li>
+      <li>POST /shipments → shipments_post</li>
+      <li>GET /shipments/{tracking} → shipments_by_tracking_get</li>
+    </ul>
+    <p class="tests"><b>Prueba:</b> base URL armada con <code>schemes + host + basePath</code> y auth básica de Swagger 2.</p>
+  </section>
+
+  <section class="spec">
+    <h3>Reports API (broken)</h3>
+    <div class="file"><a href="specs/reports-openapi.json">specs/reports-openapi.json</a></div>
+    <span class="tag bad">Fallido: failed_specs</span>
+    <dl>
+      <dt>motivo</dt><dd>Spec has no 'paths' object</dd>
+      <dt>title</dt><dd>Reports API (broken)</dd>
+    </dl>
+    <p class="tests"><b>Prueba:</b> un spec que no se puede procesar se reporta en <code>metadata_info.failed_specs</code> con su <code>spec_index</code> y motivo, en lugar de descartarse en silencio (I-5). Los índices de los demás specs no se recorren.</p>
+  </section>
+
+  <section class="spec">
+    <h3>Payments API</h3>
+    <div class="file"><a href="specs/payments-openapi.json">specs/payments-openapi.json</a></div>
+    <span class="tag ok">Candidato 5</span>
+    <dl>
+      <dt>version</dt><dd>v5.2.0</dd>
+      <dt>base_url</dt><dd>https://payments.example.com/v1</dd>
+      <dt>auth</dt><dd>bearer (bearerAuth, igual que Orders)</dd>
+      <dt>source_url</dt><dd class="src">specs/payments-openapi.json</dd>
+    </dl>
+    <ul>
+      <li>GET /payments → payments_get</li>
+      <li>POST /payments → payments_post</li>
+      <li>POST /refunds → refunds_post</li>
+    </ul>
+    <p class="tests"><b>Prueba:</b> misma auth que Orders pero <b>otra base URL</b>: no debe fusionarse. Sus acciones deben guardarse con <code>https://payments.example.com/v1</code>, nunca con la base de Orders.</p>
+  </section>
+
+  <section class="spec">
+    <h3>Catalog API</h3>
+    <div class="file"><a href="specs/catalog-openapi.yaml">specs/catalog-openapi.yaml</a></div>
+    <span class="tag ok">Candidato 6</span>
+    <dl>
+      <dt>version</dt><dd>v1.1.0</dd>
+      <dt>base_url</dt><dd>https://api.example.com/v1 (igual que Orders)</dd>
+      <dt>auth</dt><dd>apiKey · query · api_key</dd>
+      <dt>source_url</dt><dd class="src">specs/catalog-openapi.yaml</dd>
+    </dl>
+    <ul>
+      <li>GET /products → products_get</li>
+      <li>GET /products/{product_id} → products_by_product_id_get</li>
+    </ul>
+    <p class="tests"><b>Prueba:</b> misma base URL que Orders pero <b>otra auth</b>: no debe fusionarse.</p>
+  </section>
+
+</div>
+
+<h2>Cómo verificar</h2>
+<table>
+  <tr><th>Dónde</th><th>Qué revisar</th></tr>
+  <tr><td>app connectors</td><td>Analizar la URL de esta página. Debe aparecer una sola lista con 6 candidatos y 19 endpoints, sin pestañas por spec.</td></tr>
+  <tr><td>Detalle de cada endpoint</td><td>Cada endpoint muestra el título, la versión y el <code>source_url</code> de su propio spec, no los del primero.</td></tr>
+  <tr><td>Extracción</td><td>Extraer endpoints del candidato 1 (Orders + Customers): se crean acciones con <code>candidateId</code> <code>{jobId}:{índice más bajo}</code> y la base URL <code>https://api.example.com/v1</code>.</td></tr>
+  <tr><td>Respuesta de IonMind</td><td><code>GET /analyze/{id}</code>: 8 grupos en <code>list</code>, el mirror con <code>duplicate_of</code>, y Reports en <code>metadata_info.failed_specs</code>.</td></tr>
+  <tr><td>Base URL por acción</td><td>Extraer un endpoint de Payments y otro de Billing: cada acción debe guardar la base URL de su propio spec (<code>https://payments.example.com/v1</code> y <code><span class="origin-billing"></span></code>), no la del primer spec del análisis.</td></tr>
+</table>
+</main>
+<script>
+  // Base and source URLs depend on where this page is served from.
+  document.querySelectorAll('.origin-billing').forEach(el => el.textContent = location.origin + '/billing/v2');
+  document.querySelectorAll('.src').forEach(el => el.textContent = new URL(el.textContent, location.href).href);
+</script>
+</body>
+</html>

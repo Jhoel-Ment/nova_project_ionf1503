@@ -1,0 +1,16 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Payments API", "version": "5.2.0", "description": "Same bearer auth as Orders, but its own server." },
+  "servers": [ { "url": "https://payments.example.com/v1" } ],
+  "components": { "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer" } } },
+  "security": [ { "bearerAuth": [] } ],
+  "paths": {
+    "/payments": {
+      "get":  { "summary": "List payments", "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Capture a payment", "responses": { "201": { "description": "Captured" } } }
+    },
+    "/refunds": {
+      "post": { "summary": "Refund a payment", "responses": { "201": { "description": "Refunded" } } }
+    }
+  }
+}

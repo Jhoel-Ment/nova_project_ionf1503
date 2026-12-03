@@ -1,0 +1,18 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Shipping API (legacy)", "version": "1.0.0", "description": "Swagger 2.0 spec with basic auth." },
+  "host": "shipping.example.org",
+  "basePath": "/api",
+  "schemes": [ "https" ],
+  "securityDefinitions": { "basic": { "type": "basic" } },
+  "security": [ { "basic": [] } ],
+  "paths": {
+    "/shipments": {
+      "get":  { "summary": "List shipments", "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create a shipment", "responses": { "201": { "description": "Created" } } }
+    },
+    "/shipments/{tracking}": {
+      "get": { "summary": "Track a shipment", "parameters": [ { "name": "tracking", "in": "path", "required": true, "type": "string" } ], "responses": { "200": { "description": "OK" } } }
+    }
+  }
+}

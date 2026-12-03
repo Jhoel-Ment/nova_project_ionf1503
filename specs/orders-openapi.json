@@ -1,0 +1,17 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Orders API", "version": "1.4.0", "description": "Create and query orders." },
+  "servers": [ { "url": "https://api.example.com/v1" } ],
+  "components": { "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer" } } },
+  "security": [ { "bearerAuth": [] } ],
+  "paths": {
+    "/orders": {
+      "get":  { "summary": "List orders", "parameters": [ { "name": "status", "in": "query", "schema": { "type": "string" } } ], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create an order", "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "customer_id": { "type": "string" }, "total": { "type": "number" } } } } } }, "responses": { "201": { "description": "Created" } } }
+    },
+    "/orders/{order_id}": {
+      "get":    { "summary": "Get one order", "parameters": [ { "name": "order_id", "in": "path", "required": true, "schema": { "type": "string" } } ], "responses": { "200": { "description": "OK" } } },
+      "delete": { "summary": "Cancel an order", "parameters": [ { "name": "order_id", "in": "path", "required": true, "schema": { "type": "string" } } ], "responses": { "204": { "description": "Cancelled" } } }
+    }
+  }
+}

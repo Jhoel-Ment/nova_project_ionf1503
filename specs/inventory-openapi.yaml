@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: Inventory API
+  version: 3.0.0
+  description: Stock levels. The server URL uses a variable with a default.
+servers:
+  - url: https://{region}.inventory.example.net/v3
+    variables:
+      region:
+        default: us
+        enum: [us, eu]
+components:
+  securitySchemes:
+    oauth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.net/oauth/token
+          scopes:
+            inventory.read: Read stock
+security:
+  - oauth: [inventory.read]
+paths:
+  /stock:
+    get:
+      summary: List stock levels
+      responses:
+        "200": { description: OK }
+  /stock/{sku}:
+    get:
+      summary: Get stock for one SKU
+      parameters:
+        - { name: sku, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }

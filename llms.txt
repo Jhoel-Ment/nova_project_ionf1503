@@ -1,0 +1,14 @@
+# Example Commerce Platform
+
+> Developer documentation for the Example Commerce APIs.
+
+## API specifications
+- [Orders API](https://jhoel-ment.github.io/nova_project_ionf1503/specs/orders-openapi.json)
+- [Customers API](https://jhoel-ment.github.io/nova_project_ionf1503/specs/customers-openapi.yaml)
+- [Billing API](https://jhoel-ment.github.io/nova_project_ionf1503/specs/billing-openapi.json)
+- [Inventory API](https://jhoel-ment.github.io/nova_project_ionf1503/specs/inventory-openapi.yaml)
+- [Orders API mirror](https://jhoel-ment.github.io/nova_project_ionf1503/specs/orders-mirror-openapi.json)
+- [Shipping API legacy](https://jhoel-ment.github.io/nova_project_ionf1503/specs/legacy-swagger.json)
+- [Reports API](https://jhoel-ment.github.io/nova_project_ionf1503/specs/reports-openapi.json)
+- [Payments API](https://jhoel-ment.github.io/nova_project_ionf1503/specs/payments-openapi.json)
+- [Catalog API](https://jhoel-ment.github.io/nova_project_ionf1503/specs/catalog-openapi.yaml)
